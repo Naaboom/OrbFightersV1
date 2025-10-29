@@ -76,7 +76,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: -1
   m_Sprite: {fileID: 21300000, guid: 1ad1a9cf0fbab5147830e11a7353008b, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -254,9 +254,9 @@ MonoBehaviour:
   ricochetSound: {fileID: 8300000, guid: d7da60bd086708c4a9be4cd583636d94, type: 3}
   projectilePrefab: {fileID: 1909121464244494350, guid: f0991a63b1fb11a44ade10da0836fc9d, type: 3}
   firePoint: {fileID: 6852375120470040180}
-  fireCooldown: 1.5
+  fireCooldown: 1.8
   projectileSpeed: 5
-  radiusGrowth: 0.6
+  radiusGrowth: 0.3
   damageGrowth: 1
   explosionSound: {fileID: 8300000, guid: f8746d1dce1f0f549912d5f9256be203, type: 3}
 --- !u!1 &7184445090609268857

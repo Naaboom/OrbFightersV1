@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
 using System.Collections;
@@ -65,11 +65,26 @@ public class UIButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
         float waitTime = (clickSound != null) ? clickSound.length : 0.25f;
         yield return new WaitForSeconds(waitTime);
 
+        // fade music before changing scene
+        if (MusicManager.Instance != null)
+        {
+            if (sceneToLoad == "TitleScene")
+            {
+                MusicManager.Instance.FadeToMenuMusic();
+            }
+            else if (sceneToLoad == "BattleScene")
+            {
+                MusicManager.Instance.PlayMusic(MusicManager.Instance.battleMusic);
+            }
+        }
+
+        // scene change
         if (!string.IsNullOrEmpty(sceneToLoad))
             SceneManager.LoadScene(sceneToLoad);
         else
             QuitGame();
     }
+
 
     private void PlaySound(AudioClip clip)
     {

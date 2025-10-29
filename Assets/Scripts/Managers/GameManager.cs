@@ -51,7 +51,7 @@ public class GameManager : MonoBehaviour
         winnerText.text = "";
     }
 
-
+    private bool intenseTriggered = false;
     void Update()
     {
         // removes destroyed orbs
@@ -68,6 +68,19 @@ public class GameManager : MonoBehaviour
         // restart battle with R
         if (Input.GetKeyDown(KeyCode.R))
             SceneManager.LoadScene("BattleScene");
+
+        if (!intenseTriggered)
+        {
+            foreach (var orb in orbs)
+            {
+                if (orb != null && orb.health <= 40)
+                {
+                    intenseTriggered = true;
+                    MusicManager.Instance.PlayMusic(MusicManager.Instance.intenseMusic);
+                    break;
+                }
+            }
+        }
     }
 
     void EndBattle(string winnerName)
@@ -79,6 +92,12 @@ public class GameManager : MonoBehaviour
         {
             audioSource.pitch = Random.Range(0.95f, 1.05f);
             audioSource.PlayOneShot(winSound);
+        }
+
+        // fade out music after win
+        if (MusicManager.Instance != null)
+        {
+            MusicManager.Instance.FadeOut(MusicManager.Instance.fadeDuration);
         }
     }
 }

@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.UI;
 
 public class SelectionManager : MonoBehaviour
@@ -61,6 +61,10 @@ public class SelectionManager : MonoBehaviour
 
     void OnBeginBattle()
     {
+        // fade out the menu music before starting battle
+        if (MusicManager.Instance != null)
+            MusicManager.Instance.PlayMusic(MusicManager.Instance.battleMusic);
+
         // hide UI
         selectionCanvas.enabled = false;
 

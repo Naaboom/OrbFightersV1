@@ -467,17 +467,17 @@ MonoBehaviour:
   owner: {fileID: 0}
   rb: {fileID: 0}
   orbitRadius: 1.5
-  orbitSpeed: 180
+  orbitSpeed: 200
   startAngle: 0
   orbitDir: 1
-  baseDamage: 1
+  baseDamage: 2
   hitCooldown: 0.03
   bounceForce: 12
   hitSounds:
   - {fileID: 8300000, guid: b16ece15e2051f04384687458d2efa06, type: 3}
   - {fileID: 8300000, guid: b14eaf024c87e0b41b9eb08b3412519e, type: 3}
   ricochetSound: {fileID: 8300000, guid: d7da60bd086708c4a9be4cd583636d94, type: 3}
-  spinGrowth: 90
+  spinGrowth: 100
 --- !u!82 &3501574970191463092
 AudioSource:
   m_ObjectHideFlags: 0
